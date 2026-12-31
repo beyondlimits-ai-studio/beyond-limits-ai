@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Beyond Limits AI</title>
+<style>
+body {
+  margin:0;
+  font-family:Arial;
+  background:#080e1c;
+  color:white;
+  padding:20px;
+}
+h1 {color:#58a6ff;text-align:center}
+.card {
+  background:#142238;
+  padding:20px;
+  border-radius:15px;
+  margin-top:20px;
+}
+input,select,button {
+  width:100%;
+  padding:14px;
+  margin-top:12px;
+  box-sizing:border-box;
+  border-radius:8px;
+  border:0;
+}
+button {
+  background:#1677ff;
+  color:white;
+  font-weight:bold;
+}
+#result {
+  white-space:pre-wrap;
+  line-height:1.6;
+}
+</style>
+</head>
+<body>
+
+<h1>BEYOND LIMITS AI</h1>
+<p style="text-align:center">Cinematic AI Documentary Studio</p>
+
+<div class="card">
+<h3>Create your documentary</h3>
+
+<input id="topic" placeholder="Enter video topic">
+
+<select id="language">
+<option>Hindi</option>
+<option>English</option>
+<option>Urdu</option>
+</select>
+
+<select id="duration">
+<option>3 Minutes</option>
+<option>5 Minutes</option>
+<option>10 Minutes</option>
+</select>
+
+<select id="format">
+<option>16:9 YouTube</option>
+<option>9:16 Shorts</option>
+</select>
+
+<button onclick="generate()">Create Documentary Plan</button>
+
+<h3>Your production plan</h3>
+<div id="result"></div>
+</div>
+
+<script>
+function generate() {
+let topic=document.getElementById("topic").value;
+let language=document.getElementById("language").value;
+let duration=document.getElementById("duration").value;
+let format=document.getElementById("format").value;
+
+if(!topic) {
+alert("Enter a video topic first");
+return;
+}
+
+document.getElementById("result").innerText =
+"BEYOND LIMITS AI\n\n"+
+"Topic: "+topic+"\n"+
+"Language: "+language+"\n"+
+"Duration: "+duration+"\n"+
+"Format: "+format+"\n\n"+
+"Production requirements:\n"+
+"1. Powerful opening hook\n"+
+"2. Cinematic realistic visuals\n"+
+"3. Professional narration\n"+
+"4. Scientific graphics\n"+
+"5. Smooth scene transitions\n"+
+"6. Background music\n"+
+"7. Professional ending";
+}
+</script>
+
+</body>
+</html>
