@@ -1,88 +1,77 @@
 
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Beyond Limits AI</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Beyond Limits AI Studio</title>
 <style>
 *{box-sizing:border-box}
-body{
-margin:0;padding:20px;
-font-family:Arial,sans-serif;
-background:#080e1c;color:white;
-}
+body{margin:0;padding:18px;background:#080e1c;color:white;font-family:Arial}
 header{text-align:center;padding:20px}
 h1{color:#58a6ff}
-.card{
-background:#142238;padding:20px;
-border-radius:15px;
-max-width:650px;margin:20px auto;
-}
-input,select,button{
-width:100%;padding:14px;
-margin:10px 0;border:0;
-border-radius:8px;font-size:16px;
-}
+.card{background:#142238;padding:20px;border-radius:15px;margin:18px auto;max-width:700px}
+input,select,button{width:100%;padding:14px;margin:9px 0;border:0;border-radius:8px;font-size:16px}
 button{background:#1677ff;color:white;font-weight:bold}
-.secondary{background:#33445d}
+.secondary{background:#34445d}
 #result{white-space:pre-wrap;line-height:1.7}
+small{color:#aabbd0}
 </style>
 </head>
 <body>
 
 <header>
 <h1>BEYOND LIMITS AI</h1>
-<p>CINEMATIC DOCUMENTARY STUDIO</p>
+<p>CINEMATIC DOCUMENTARY CREATOR</p>
+<small>Explore the science beyond imagination</small>
 </header>
 
 <div class="card">
 <h2>Create Your Documentary</h2>
 
-<label>Topic</label>
-<input id="topic" placeholder="Enter your video topic">
+<label>Documentary Topic</label>
+<input id="topic" placeholder="Enter your topic">
 
 <label>Language</label>
 <select id="language">
-<option>Hindi</option>
-<option>English</option>
-<option>Urdu</option>
+<option value="Hindi">Hindi</option>
+<option value="English">English</option>
+<option value="Urdu">Urdu</option>
 </select>
 
 <label>Duration</label>
 <select id="duration">
 <option>2 Minutes</option>
 </select>
-<label>Format</label>
+
+<label>Video Format</label>
 <select id="format">
 <option>16:9 YouTube</option>
 <option>9:16 Shorts</option>
 </select>
 
-<button onclick="generate()">CREATE DOCUMENTARY PLAN</button>
-<button class="secondary" onclick="copyPlan()">COPY PLAN</button>
+<button onclick="generate()">GENERATE DOCUMENTARY SCRIPT</button>
+<button class="secondary" onclick="copyScript()">COPY SCRIPT</button>
 </div>
 
 <div class="card">
-<h2>Your Production Plan</h2>
-<div id="result">Your plan will appear here.</div>
+<h2>Your Documentary Script</h2>
+<div id="result">Your script will appear here.</div>
 </div>
 
 <div class="card">
-<h2>Upcoming AI Features</h2>
-<p>✓ Documentary planning</p>
-<p>Coming: AI script generation</p>
-<p>Coming: AI voice generation</p>
-<p>Coming: Cinematic video generation</p>
-<p>Coming: Background music</p>
-<p>Coming: MP4 export</p>
+<h3>Production Features</h3>
+<p>✓ Six documentary scenes</p>
+<p>✓ Narration structure</p>
+<p>✓ Cinematic visual prompts</p>
+<p>Coming next: Real AI voice and video generation</p>
 </div>
 
 <script>
 function generate(){
 const topic=document.getElementById("topic").value.trim();
 const language=document.getElementById("language").value;
-const duration=document.getElementById("duration").value;
 const format=document.getElementById("format").value;
 
 if(!topic){
@@ -91,45 +80,47 @@ return;
 }
 
 const scenes=[
-"1. Powerful opening hook",
-"2. Scientific background",
-"3. Main events and explanations",
-"4. Effects on Earth and life",
-"5. Scientific analysis",
-"6. Final conclusion"
+["OPENING HOOK","Imagine a world where the impossible suddenly becomes reality. What would happen if "+topic+"?"],
+["SCENE 1: THE BEGINNING","Explore the background of this extraordinary situation and introduce the central scientific question."],
+["SCENE 2: THE SCIENCE","Explain the scientific principles and forces involved in this scenario."],
+["SCENE 3: THE CONSEQUENCES","Explore how this event could affect Earth, nature and everyday life."],
+["SCENE 4: SCIENTIFIC EXPLANATION","Separate established scientific facts from predictions and possibilities."],
+["FINAL SCENE","The universe is full of mysteries. What would you discover next? Welcome to Beyond Limits."]
 ];
 
-const output=
-"BEYOND LIMITS AI DOCUMENTARY\n\n"+
-"Topic: "+topic+"\n"+
-"Language: "+language+"\n"+
-"Duration: "+duration+"\n"+
-"Format: "+format+"\n\n"+
-"SCENE PLAN\n\n"+
-scenes.join("\n\n")+
-"\n\nVISUALS: Cinematic realistic 3D visuals"+
-"\nNARRATION: Professional documentary voice"+
-"\nMUSIC: Cinematic background soundtrack"+
-"\n\nThis is a production plan, not a rendered video.";
+let output="BEYOND LIMITS AI\n";
+output+="TOPIC: "+topic+"\n";
+output+="LANGUAGE: "+language+"\n";
+output+="DURATION: 2 MINUTES\n";
+output+="FORMAT: "+format+"\n\n";
+
+scenes.forEach((scene,i)=>{
+output+=scene[0]+"\n";
+output+=scene[1]+"\n";
+output+="VISUAL: Photorealistic cinematic documentary footage and realistic 3D scientific animation about "+topic+".\n\n";
+});
+
+output+="PRODUCTION NOTES\n";
+output+="Use natural documentary narration, clear sound, smooth transitions and cinematic background music.\n\n";
+output+="NOTE: This is an automatically generated draft, not a verified scientific script or rendered video.";
 
 document.getElementById("result").textContent=output;
 }
 
-function copyPlan(){
+function copyScript(){
 const text=document.getElementById("result").textContent;
-if(!text || text==="Your plan will appear here."){
-alert("Create a plan first.");
+if(text==="Your script will appear here."){
+alert("Generate a script first.");
 return;
 }
 if(navigator.clipboard){
 navigator.clipboard.writeText(text)
-.then(()=>alert("Plan copied!"))
-.catch(()=>alert("Copy manually."));
+.then(()=>alert("Script copied!"))
+.catch(()=>alert("Please copy the script manually."));
 }else{
-alert("Copy manually.");
+alert("Please copy the script manually.");
 }
 }
 </script>
-
 </body>
-index.html
+</html>
